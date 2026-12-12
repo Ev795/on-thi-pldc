@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.env
+.env.*
+questions_raw.json
+questions_raw.md
+answers_draft.json
+scratch_batch_*.json

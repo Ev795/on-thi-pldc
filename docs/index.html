@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Pháp Luật Đại Cương</title>
+  <meta name="description" content="Ứng dụng ôn thi Pháp luật Đại cương tương tác — Học theo chương, luyện trắc nghiệm, thi thử bấm giờ, flashcards và tìm kiếm nhanh. Đáp án được kiểm chứng độc lập." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="btn-brand" type="button" aria-label="Về trang tổng quan">
+          <span class="brand-icon" aria-hidden="true">⚖️</span>
+          <span class="brand-text">
+            <span class="brand-title">Pháp Luật Đại Cương</span>
+            <span class="brand-sub">Ôn thi thông minh</span>
+          </span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Điều hướng chính">
+          <button class="nav-tab active" data-view="dashboard" type="button">
+            <span class="nav-icon">📊</span><span>Tổng quan</span>
+          </button>
+          <button class="nav-tab" data-view="study" type="button">
+            <span class="nav-icon">📚</span><span>Ôn tập</span>
+          </button>
+          <button class="nav-tab" data-view="quiz" type="button">
+            <span class="nav-icon">⚡</span><span>Luyện tập</span>
+          </button>
+          <button class="nav-tab" data-view="exam" type="button">
+            <span class="nav-icon">⏱️</span><span>Thi thử</span>
+          </button>
+          <button class="nav-tab" data-view="flashcards" type="button">
+            <span class="nav-icon">🃏</span><span>Flashcards</span>
+          </button>
+          <button class="nav-tab" data-view="search" type="button">
+            <span class="nav-icon">🔍</span><span>Tìm kiếm</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="verified-pill" id="btn-verified-modal" type="button" title="Xem chi tiết kiểm chứng đáp án">
+            <span class="verified-dot"></span>
+            <span class="verified-label">Google Fact-Check</span>
+          </button>
+          <button class="icon-btn" id="btn-theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <!-- Rendered dynamically by app.js -->
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      <button class="mobile-tab active" data-view="dashboard" type="button">
+        <span class="m-icon">📊</span><span class="m-label">Tổng quan</span>
+      </button>
+      <button class="mobile-tab" data-view="study" type="button">
+        <span class="m-icon">📚</span><span class="m-label">Ôn tập</span>
+      </button>
+      <button class="mobile-tab" data-view="quiz" type="button">
+        <span class="m-icon">⚡</span><span class="m-label">Luyện tập</span>
+      </button>
+      <button class="mobile-tab" data-view="exam" type="button">
+        <span class="m-icon">⏱️</span><span class="m-label">Thi thử</span>
+      </button>
+      <button class="mobile-tab" data-view="flashcards" type="button">
+        <span class="m-icon">🃏</span><span class="m-label">Thẻ nhớ</span>
+      </button>
+      <button class="mobile-tab" data-view="search" type="button">
+        <span class="m-icon">🔍</span><span class="m-label">Tìm</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Verification Modal -->
+  <div class="modal-backdrop hidden" id="verified-modal" role="dialog" aria-modal="true" aria-labelledby="verified-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="verified-badge-lg">✓</span>
+          <h2 id="verified-modal-title">Kiểm chứng độc lập bởi Google Fact-Check Agent</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-modal" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="verified-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Data bundle (works on file:// and GitHub Pages without CORS issues) -->
+  <script src="./data/questions.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
